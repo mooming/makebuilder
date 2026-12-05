@@ -51,6 +51,8 @@ private:
 
 	TString precompileDefinitions;
 	TString optimizeLevel;
+	TString cStandard;
+	TString platformGuard;
 	Strings ignoredSubdirectories;
 	Strings linkerGroupDependencies;
 
@@ -153,6 +155,16 @@ public:
 	[[nodiscard]] auto& GetOptimizeLevel() const
 	{
 		return optimizeLevel;
+	}
+
+	[[nodiscard]] auto& GetCStandard() const
+	{
+		return cStandard;
+	}
+
+	[[nodiscard]] auto& GetPlatformGuard() const
+	{
+		return platformGuard;
 	}
 
 	[[nodiscard]] auto& GetIgnoredSubdirectories() const

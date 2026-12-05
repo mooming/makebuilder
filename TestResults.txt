@@ -1,4 +1,4 @@
-Test Results - 2026-04-14 15:54:11
+Test Results - 2026-12-05 08:55:28
 ================================
 
 Test: 01_simple_executable
@@ -9,23 +9,15 @@ Test: 02_static_library
 Status: PASSED
 Message: OK
 
-Test: 04_multi_config
-Status: PASSED
-Message: OK
-
-Test: 05_submodules
-Status: PASSED
-Message: OK
-
-Test: 07_external_libraries
+Test: 03_external_library
 Status: FAILED
 Message: Build failed: cmake build failed with code 256
 
-Test: 08_objective_c
-Status: FAILED
-Message: Build failed: cmake build failed with code 256
+Test: 04_objective_c
+Status: PASSED
+Message: OK
 
 ================================
-Total: 6
-Passed: 4
-Failed: 2
+Total: 4
+Passed: 3
+Failed: 1

@@ -146,6 +146,13 @@ void CMakeGenerator::Generate() const
 
 	auto cxxStandard = buildConfig.GetValue("cxxStandard", "17");
 	ofs << "set (CMAKE_CXX_STANDARD " << cxxStandard << ")" << endl;
+
+	const auto& cStandard = module.GetCStandard();
+	if (!cStandard.empty())
+	{
+		ofs << "set (CMAKE_C_STANDARD " << cStandard << ")" << endl;
+	}
+
 	ofs << endl;
 
 	ofs << "if (APPLE)" << endl;
@@ -252,6 +259,13 @@ void CMakeGenerator::Generate() const
 	switch (buildType)
 	{
 		case EBuildType::Executable:
+		{
+			const auto& platformGuard = module.GetPlatformGuard();
+			if (!platformGuard.empty())
+			{
+				ofs << "if (" << platformGuard << ")" << endl;
+			}
+
 			ofs << "add_executable (" << moduleName << endl;
 
 			for (const auto& element : module.GetSourceFiles())
@@ -272,7 +286,13 @@ void CMakeGenerator::Generate() const
 			AddOptimizeLevel(ofs, moduleName, module.GetOptimizeLevel());
 
 			ofs << "install (TARGETS " << moduleName << " DESTINATION " << basePath << "/bin)" << endl;
+
+			if (!platformGuard.empty())
+			{
+				ofs << "endif ()" << endl;
+			}
 			break;
+		}
 
 		case EBuildType::StaticLibrary:
 			ofs << "set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY " << basePath << "/lib)" << endl;
