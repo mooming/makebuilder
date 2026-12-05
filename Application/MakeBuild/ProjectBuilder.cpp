@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
+#include <utility>
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -39,7 +40,7 @@ namespace mb
 
 ProjectBuilder::ProjectBuilder(const char* path)
 	: config(path, ".project.config")
-	, baseModule(path)
+	, baseModule(Module::Root(path))
 {
 	TraverseDirectoryTree(baseModule, "=");
 	modules.shrink_to_fit();
@@ -119,7 +120,7 @@ bool ProjectBuilder::TraverseDirectoryTree(Module& module, const string& logHead
 		cout << endl;
 		cout << "[" << module.GetName() << "] Visit " << subDirectory.GetPath() << endl;
 
-		Module submodule(&module, subDirectory);
+		Module submodule = Module::Submodule(module, subDirectory);
 		auto& ignoredSubDirs = module.GetIgnoredSubdirectories();
 		auto subModulePath = submodule.GetPath();
 		const bool isIgnoredSubDir =
@@ -135,7 +136,7 @@ bool ProjectBuilder::TraverseDirectoryTree(Module& module, const string& logHead
 
 		if (TraverseDirectoryTree(submodule, childLogHeader))
 		{
-			submodules.push_back(submodule);
+			submodules.push_back(std::move(submodule));
 		}
 	}
 

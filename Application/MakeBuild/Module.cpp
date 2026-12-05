@@ -83,19 +83,25 @@ void ParseList(const char* filePath, Module::Strings& list)
 
 } // namespace
 
-Module::Module(const Directory& dir)
-	: Module(nullptr, dir)
-{}
+Module Module::Root(const OS::Directory& dir)
+{
+	return Module(nullptr, dir);
+}
 
+Module Module::Submodule(const Module& parent, const OS::Directory& dir)
+{
+	return Module(&parent, dir);
+}
+
+// The factories Root and Submodule are the public construction API; this
+// private constructor carries their shared build. The trace shows the
+// scan's parent-child structure.
 Module::Module(const Module* parent, const OS::Directory& dir)
 	: Directory(dir)
 	, config(dir.GetPath().c_str(), ".module.config")
 	, buildType(EBuildType::Ignored)
 	, isIncludePath(false)
 {
-	// The parent parameter cannot be dropped: without it this constructor is
-	// an exact duplicate of Module(const Directory&), which delegates here.
-	// The trace keeps it used and shows the scan's parent-child structure.
 	cout << "[Module] parent=" << (parent != nullptr ? parent->GetPath() : "<root>")
 		<< " module=" << GetPath() << endl;
 

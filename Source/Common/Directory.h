@@ -21,6 +21,11 @@ public:
 	Directory(const char* path);
 	virtual ~Directory() = default;
 
+	Directory(const Directory&) = default;
+	Directory(Directory&&) = default;
+	Directory& operator=(const Directory&) = default;
+	Directory& operator=(Directory&&) = default;
+
 	const Files& FileList() const
 	{
 		return fileList;
