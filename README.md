@@ -94,6 +94,8 @@ Located in each module directory.
 | `library` | Semicolon-separated libraries to link |
 | `linkDirectory` | Semicolon-separated linker directories |
 | `framework` | Semicolon-separated frameworks to link |
+| `cStandard` | C standard version for this module's C targets (e.g. `11`) — emitted as `set (CMAKE_C_STANDARD <n>)` |
+| `platformGuard` | CMake condition guarding the executable target block (e.g. `UNIX`) — the target exists only when the condition is true |
 
 ### Build Types
 

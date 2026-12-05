@@ -123,6 +123,8 @@ Module::Module([[maybe_unused]] const Module* parent, const OS::Directory& dir)
 
 	precompileDefinitions = config.GetValue("precompileDefinitions", "");
 	optimizeLevel = config.GetValue("optimizeLevel", "");
+	cStandard = config.GetValue("cStandard", "");
+	platformGuard = config.GetValue("platformGuard", "");
 
 	{
 		TString value = config.GetValue("ignoreSubdirectories", "");
