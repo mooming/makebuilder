@@ -60,9 +60,15 @@ private:
 	bool isIncludePath;
 
 public:
-	explicit Module(const OS::Directory& dir);
-	Module(const Module* parent, const OS::Directory& dir);
+	static Module Root(const OS::Directory& dir);
+	static Module Submodule(const Module& parent, const OS::Directory& dir);
+
 	~Module() override = default;
+
+	Module(const Module&) = default;
+	Module(Module&&) = default;
+	Module& operator=(const Module&) = default;
+	Module& operator=(Module&&) = default;
 
 	void ReloadConfigFile();
 	void ReloadConfigValues();
@@ -178,6 +184,8 @@ public:
 	}
 
 private:
+	Module(const Module* parent, const OS::Directory& dir);
+
 	void CollectFiles();
 	void ParseBuildSpecifiers(const OS::Files& files);
 	void ParseListFromConfig(const TString& key, Strings& out);
