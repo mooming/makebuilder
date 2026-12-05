@@ -87,12 +87,17 @@ Module::Module(const Directory& dir)
 	: Module(nullptr, dir)
 {}
 
-Module::Module([[maybe_unused]] const Module* parent, const OS::Directory& dir)
+Module::Module(const Module* parent, const OS::Directory& dir)
 	: Directory(dir)
 	, config(dir.GetPath().c_str(), ".module.config")
 	, buildType(EBuildType::Ignored)
 	, isIncludePath(false)
 {
+	// The parent parameter cannot be dropped: without it this constructor is
+	// an exact duplicate of Module(const Directory&), which delegates here.
+	// The trace keeps it used and shows the scan's parent-child structure.
+	cout << "[Module] parent=" << (parent != nullptr ? parent->GetPath() : "<root>")
+		<< " module=" << GetPath() << endl;
 
 	CollectFiles();
 
