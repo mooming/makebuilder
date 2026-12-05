@@ -115,6 +115,7 @@ bool ProjectBuilder::TraverseDirectoryTree(Module& module, const string& logHead
 	}
 
 	auto& submodules = module.GetSubModules();
+	submodules.reserve(module.DirList().size()); // upper bound — skipped directories over-reserve a little
 	for (const auto& subDirectory : module.DirList())
 	{
 		cout << endl;
